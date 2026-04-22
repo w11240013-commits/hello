@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="form-container">
+    <h2>Create New Event</h2>
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label>Event Name</label>
+            <input name="name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Ticket Price (£)</label>
+            <input name="price" type="number" required>
+        </div>
+
+        <div class="form-group">
+            <label>Capacity</label>
+            <input name="capacity" type="number" required>
+        </div>
+
+        <div class="form-actions">
+            <button class="btn">Create Event</button>
+            <a class="btn btn-secondary" href="/">Cancel</a>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

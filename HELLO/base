@@ -1,0 +1,18 @@
+bce_project/
+│
+├── app.py
+├── database.py
+├── models.py
+├── requirements.txt
+│
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   ├── add_event.html
+│   ├── edit_event.html
+│   └── bookings.html
+│
+└── static/
+    └── style.css

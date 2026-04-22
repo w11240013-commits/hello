@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BCE Events</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>BCE Events</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/my_bookings">Bookings</a>
+        <a href="/add_event">Add Event</a>
+        <a href="/login">Login</a>
+    </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer>
+    <p>© BCE Event System</p>
+</footer>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+    <div class="modal-box">
+        <p>Confirm action?</p>
+        <button id="confirmBtn">Yes</button>
+        <button onclick="closeModal()">Cancel</button>
+    </div>
+</div>
+
+<script>
+let actionUrl = "";
+
+function confirmAction(url) {
+    actionUrl = url;
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+document.getElementById("confirmBtn").onclick = function() {
+    document.querySelector(".modal-box").innerHTML = "<div class='loader'></div>";
+    document.body.classList.add("fade-out");
+
+    setTimeout(() => {
+        window.location.href = actionUrl;
+    }, 600);
+};
+
+window.onload = () => {
+    document.body.classList.add("fade-in");
+};
+</script>
+
+</body>
+</html>

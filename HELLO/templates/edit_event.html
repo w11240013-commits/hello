@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="form-container">
+    <h2>Edit Event</h2>
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label>Event Name</label>
+            <input name="name" value="{{e.name}}">
+        </div>
+
+        <div class="form-group">
+            <label>Price</label>
+            <input name="price" value="{{e.price}}">
+        </div>
+
+        <div class="form-group">
+            <label>Capacity</label>
+            <input name="capacity" value="{{e.capacity}}">
+        </div>
+
+        <button class="btn">Update</button>
+
+    </form>
+</div>
+
+{% endblock %}

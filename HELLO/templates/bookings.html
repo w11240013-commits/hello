@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 style="text-align:center">My Bookings</h2>
+
+<div class="grid">
+    {% for b in bookings %}
+    <div class="card">
+        <p>Event ID: {{b.event_id}}</p>
+        <a class="btn" href="javascript:void(0)" onclick="confirmAction('/cancel/{{b.id}}')">Cancel</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

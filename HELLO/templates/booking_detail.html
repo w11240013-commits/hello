@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="booking-box">
+
+    <h2>Confirm Your Booking</h2>
+
+    <div class="booking-info">
+        <p><strong>Event:</strong> {{event.name}}</p>
+        <p><strong>Price:</strong> £{{event.price}}</p>
+        <p><strong>Seats Available:</strong> {{event.capacity}}</p>
+    </div>
+
+    <div class="price-box">
+        Total: £{{event.price}}
+    </div>
+
+    <div class="form-actions">
+        <a class="btn" href="javascript:void(0)" onclick="confirmAction('/confirm_book/{{event.id}}')">
+            Confirm Booking
+        </a>
+
+        <a class="btn btn-secondary" href="/">Back</a>
+    </div>
+
+</div>
+
+{% endblock %}

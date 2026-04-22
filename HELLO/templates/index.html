@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="hero">
+    <h1>Discover Events</h1>
+    <p>Book your favourite events easily</p>
+</div>
+
+<div class="grid">
+    {% for e in events %}
+    <div class="card">
+        <h3>{{e.name}}</h3>
+        <p>Price: £{{e.price}}</p>
+        <p>Seats: {{e.capacity}}</p>
+
+        <a class="btn" href="/booking/{{e.id}}">Book Ticket</a>
+        <a class="btn" href="/edit_event/{{e.id}}">Edit</a>
+        <a class="btn" href="javascript:void(0)" onclick="confirmAction('/delete_event/{{e.id}}')">Delete</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
